@@ -272,18 +272,19 @@ h2 {
   height: 40px;
   border-radius: 50%;
   overflow: hidden;
-  /* Liquid glass: a clear warm lens, lit from both rims */
+  /* Liquid glass: clear frosted lens, with only a hint of warm light inside */
   background:
-    linear-gradient(155deg, rgba(255, 178, 92, 0.2) 0%, rgba(255, 132, 52, 0.2) 55%, rgba(255, 92, 72, 0.2) 100%);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
+    radial-gradient(80% 60% at 65% 100%, rgba(255, 140, 60, 0.28) 0%, rgba(255, 140, 60, 0) 75%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.09) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(1.1);
+  backdrop-filter: blur(14px) saturate(180%) brightness(1.1);
   box-shadow:
-    inset 1.5px 1.5px 0.5px -0.5px rgba(255, 255, 255, 0.6),
-    inset -1.5px -1.5px 0.5px -0.5px rgba(255, 236, 210, 0.4),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
-    inset 0 0 10px rgba(255, 210, 160, 0.12),
-    0 4px 14px -6px rgba(255, 120, 50, 0.35);
-  color: #fff;
+    inset 1.5px 1.5px 0.5px -0.5px rgba(255, 255, 255, 0.7),
+    inset -1.5px -1.5px 0.5px -0.5px rgba(255, 200, 150, 0.45),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.2),
+    inset 0 -5px 12px -4px rgba(255, 140, 60, 0.3),
+    0 4px 14px -6px rgba(0, 0, 0, 0.6);
+  color: var(--text);
   font-size: 13px;
   font-weight: 650;
   letter-spacing: 0.04em;
@@ -299,7 +300,7 @@ h2 {
   width: 55%;
   height: 38%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
   transform: rotate(-18deg);
   z-index: -1;
   pointer-events: none;
