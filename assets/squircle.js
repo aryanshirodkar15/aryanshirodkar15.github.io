@@ -1,5 +1,5 @@
 /*
- * Squircle — continuous-curvature corners, like iOS / macOS.
+ * Squircle: continuous-curvature corners, like iOS / macOS.
  *
  * A normal border-radius joins a straight edge to a circular arc, and the
  * curvature jumps from 0 to 1/r at the join. That jump is what makes plain
