@@ -6,11 +6,11 @@
       <stop offset="1" stop-color="#e5486a"/>
     </linearGradient>
     <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.6"/>
+      <stop offset="0" stop-color="#fff" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#fff" stop-opacity="0.05"/>
     </linearGradient>
   </defs>
-  <path fill="url(#t)" d="M32 0C55 0 64 9 64 32S55 64 32 64 0 55 0 32 9 0 32 0Z"/>
+  <path fill="url(#t)" fill-opacity="0.35" d="M32 0C55 0 64 9 64 32S55 64 32 64 0 55 0 32 9 0 32 0Z"/>
   <path fill="url(#s)" d="M32 2C50 2 59 7 60.5 24 50 30 14 30 3.5 24 5 7 14 2 32 2Z"/>
   <path fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5" d="M32 1C54.3 1 63 9.7 63 32S54.3 63 32 63 1 54.3 1 32 9.7 1 32 1Z"/>
   <text x="32" y="41.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="0.5" fill="#fff">AS</text>
