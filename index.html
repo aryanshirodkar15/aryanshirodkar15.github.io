@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aryan Shirodkar</title>
+  <meta name="description" content="Aryan Shirodkar — data scientist and full-stack builder from Mumbai, studying at Arizona State. Models and software that show their work.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Aryan Shirodkar">
+  <meta property="og:description" content="Models and software that show their work.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    /* Motion is opt-in: only hide things for animation once we know motion is wanted.
+       If the animation script never arrives, fall back to the fully static page. */
+    (function (d) {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js');
+      setTimeout(function () { if (!window.__motion) d.classList.remove('js'); }, 3000);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#story">Skip to content</a>
+
+  <header class="nav">
+    <nav class="nav__pill" aria-label="Primary">
+      <a class="nav__brand" href="#top" aria-label="Aryan Shirodkar, back to top">
+        <span class="nav__mono">A</span>
+        <span class="nav__name">Aryan Shirodkar</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#story" data-nav="story">Story</a></li>
+        <li><a href="#work" data-nav="work">Work</a></li>
+        <li><a href="#research" data-nav="research">Research</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+      <span class="nav__progress" aria-hidden="true"></span>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────────── Hero ───────────── -->
+    <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__inner wrap">
+        <p class="eyebrow hero__eyebrow">Data science · Machine learning · Full‑stack</p>
+        <h1 class="hero__title" data-words>Honest <span class="grad">numbers.</span></h1>
+        <p class="hero__lede">I’m Aryan. I grew up in Mumbai, I study at Arizona State, and I build models and software that show their work.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#work">See the work</a>
+          <a class="btn btn--ghost" href="#story">Read the story <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ───────────── Statement (scroll to read) ───────────── -->
+    <section class="statement" aria-label="What I believe">
+      <div class="statement__stage">
+        <p class="statement__text wrap" data-light>Three internships taught me one lesson. Real businesses don’t have years of clean data — they have a few messy months. So I build things that are honest about what they know: forecasts with error bars, stats that count every minute, answers that point to their evidence.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── Story timeline ───────────── -->
+    <section class="story section" id="story">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">The story</p>
+          <h2 data-words>From Mumbai to Tempe, one dataset at a time.</h2>
+        </header>
+
+        <div class="timeline">
+          <aside class="timeline__rail" aria-hidden="true">
+            <div class="timeline__sticky">
+              <div class="odo" data-odo>
+                <span class="odo__d"><span class="odo__s"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__d"><span class="odo__s"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__d"><span class="odo__s"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="odo__d"><span class="odo__s"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span>
+              </div>
+              <p class="timeline__place" data-place>Mumbai, India</p>
+              <div class="timeline__track"><span class="timeline__fill"></span></div>
+            </div>
+          </aside>
+
+          <ol class="timeline__list">
+            <li class="chapter" data-year="2019" data-place="Mumbai, India">
+              <p class="chapter__year">2019</p>
+              <h3 class="chapter__title">Where it starts.</h3>
+              <p class="chapter__body">A Diploma in Computer Engineering at Vidyalankar Polytechnic. Data structures, operating systems, networks: the fundamentals, learned properly. I finished with First Class Distinction.</p>
+              <ul class="chips">
+                <li>Data Structures 98/100</li>
+                <li>Software Engineering 99/100</li>
+                <li>DBMS 97/100</li>
+              </ul>
+            </li>
+
+            <li class="chapter" data-year="2021" data-place="Mumbai, India">
+              <p class="chapter__year">2021</p>
+              <h3 class="chapter__title">The first thing I shipped.</h3>
+              <p class="chapter__body">At A2Tech Consultants I built and deployed the company’s public website, leading a team of 10–12 fellow interns through delivery. A year later came TheTalk, a real‑time news aggregator on React, Node and PostgreSQL.</p>
+              <ul class="chips">
+                <li>Team lead</li>
+                <li>React · Node</li>
+                <li>PostgreSQL</li>
+              </ul>
+            </li>
+
+            <li class="chapter" data-year="2023" data-place="Mumbai, India">
+              <p class="chapter__year">2023</p>
+              <h3 class="chapter__title">Learning to read demand.</h3>
+              <p class="chapter__body">My first data science role, at Shree Ram Travels. Passenger bookings, ridership, occupancy. I built regression models to forecast demand for capacity planning and reported the findings to senior management.</p>
+              <ul class="chips">
+                <li>Demand forecasting</li>
+                <li>Regression</li>
+                <li>Capacity planning</li>
+              </ul>
+            </li>
+
+            <li class="chapter" data-year="2024" data-place="Mumbai, India">
+              <p class="chapter__year">2024</p>
+              <h3 class="chapter__title">Same problem, new shelf.</h3>
+              <p class="chapter__body">At Laxmi Stores: seven months of transactions across 1,000+ products. I cut data inconsistencies by about 30% and designed replenishment models that reduced projected stockouts by about a quarter. Alongside, I finished UK Level 4 and 5 Diplomas in Computing with distinction in all 14 units.</p>
+              <ul class="chips">
+                <li>Distinction × 14</li>
+                <li>AI 89 · Security 88</li>
+                <li>Replenishment models</li>
+              </ul>
+            </li>
+
+            <li class="chapter" data-year="2025" data-place="Mumbai → Tempe">
+              <p class="chapter__year">2025</p>
+              <h3 class="chapter__title">Then a jeweller. Then a flight.</h3>
+              <p class="chapter__body">At Namrata Jewellers I modelled six months of sales across 500+ SKUs, improving demand estimates by about 15% and cutting overstock by about 20%. That fall I moved to Tempe to finish my B.S. in Information Technology at Arizona State.</p>
+              <ul class="chips">
+                <li>500+ SKUs</li>
+                <li>pandas · NumPy</li>
+                <li>New continent</li>
+              </ul>
+            </li>
+
+            <li class="chapter" data-year="2026" data-place="Tempe, Arizona">
+              <p class="chapter__year">2026</p>
+              <h3 class="chapter__title">Arizona State.</h3>
+              <p class="chapter__body">A 4.0 GPA on an accelerated five‑semester plan, the NAMU Merit Scholarship, and the Dean’s List twice. In the summer I joined the Active Perception Group as a volunteer research contributor. I graduate in May 2027.</p>
+              <ul class="chips">
+                <li>4.0 GPA</li>
+                <li>NAMU Merit Scholar</li>
+                <li>Dean’s List × 2</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── The pattern ───────────── -->
+    <section class="pattern section" aria-labelledby="pattern-title">
+      <div class="wrap">
+        <header class="section-head section-head--center">
+          <p class="eyebrow">The pattern</p>
+          <h2 id="pattern-title" data-words>Three companies. One recurring problem.</h2>
+        </header>
+
+        <div class="stats">
+          <div class="stat sq sq--line" data-reveal>
+            <p class="stat__num"><span data-count="15" data-prefix="~" data-suffix="%">~15%</span></p>
+            <p class="stat__label">more accurate demand estimates</p>
+            <p class="stat__src">Namrata Jewellers · 2025</p>
+          </div>
+          <div class="stat sq sq--line" data-reveal>
+            <p class="stat__num"><span data-count="20" data-prefix="~" data-suffix="%">~20%</span></p>
+            <p class="stat__label">fewer overstock instances</p>
+            <p class="stat__src">Namrata Jewellers · 2025</p>
+          </div>
+          <div class="stat sq sq--line" data-reveal>
+            <p class="stat__num"><span data-count="25" data-prefix="~" data-suffix="%">~25%</span></p>
+            <p class="stat__label">fewer projected stockouts</p>
+            <p class="stat__src">Laxmi Stores · 2024</p>
+          </div>
+          <div class="stat sq sq--line" data-reveal>
+            <p class="stat__num"><span data-count="1000" data-suffix="+">1,000+</span></p>
+            <p class="stat__label">products modelled from seven months of data</p>
+            <p class="stat__src">Laxmi Stores · 2024</p>
+          </div>
+        </div>
+
+        <p class="pattern__coda" data-reveal>The jeweller had six months of history. The store had seven. Most forecasting research assumes <em>years</em> of clean data. That gap became my research question.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── The question (forecast-scarce) ───────────── -->
+    <section class="question" aria-labelledby="question-title">
+      <div class="question__stage wrap">
+        <div class="question__copy">
+          <p class="eyebrow">forecast‑scarce · benchmark in progress</p>
+          <h2 class="question__title" id="question-title" data-light>How little data does it take before deep learning stops beating the classics?</h2>
+        </div>
+
+        <figure class="chart-panel sq sq--line">
+          <svg class="chart" viewBox="0 0 400 270" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Hypothesis sketch</title>
+            <desc id="chart-desc">Two curves of forecast error against months of history. Classical models start with lower error; deep models start higher but fall faster, crossing below the classical curve at an unknown point the benchmark is designed to find.</desc>
+            <defs>
+              <linearGradient id="gDeep" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffc56b"/>
+                <stop offset="0.5" stop-color="#ff8a3d"/>
+                <stop offset="1" stop-color="#ff4d6d"/>
+              </linearGradient>
+            </defs>
+            <g class="chart__grid">
+              <line x1="40" y1="70" x2="384" y2="70"/>
+              <line x1="40" y1="120" x2="384" y2="120"/>
+              <line x1="40" y1="170" x2="384" y2="170"/>
+            </g>
+            <line class="chart__axis" x1="40" y1="20" x2="40" y2="222"/>
+            <line class="chart__axis" x1="40" y1="222" x2="384" y2="222"/>
+            <text class="chart__lbl" x="40" y="246">Months of history →</text>
+            <text class="chart__lbl" transform="translate(26 222) rotate(-90)">Forecast error →</text>
+
+            <path class="curve curve--classical" data-curve="classical" d="M44 112 C 140 124, 250 146, 380 160"/>
+            <path class="curve curve--deep" data-curve="deep" d="M44 36 C 110 52, 170 128, 235 160 S 330 196, 380 202"/>
+
+            <g class="marker" data-marker transform="translate(214 145)">
+              <g class="marker__dot">
+                <circle class="marker__halo" r="15"/>
+                <circle class="marker__core" r="5.5"/>
+              </g>
+              <text class="marker__lbl" x="0" y="-24" text-anchor="middle">crossover?</text>
+            </g>
+
+            <g class="chart__legend">
+              <line x1="236" y1="28" x2="256" y2="28" class="curve--classical"/>
+              <text x="262" y="32">Classical</text>
+              <line x1="236" y1="46" x2="256" y2="46" class="curve--deep"/>
+              <text x="262" y="50">Deep</text>
+            </g>
+          </svg>
+          <figcaption>A sketch of the hypothesis, not a result. The benchmark exists to find where the real crossover sits.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="method section section--tight" aria-label="How the benchmark works">
+      <div class="wrap">
+        <div class="method__grid">
+          <div class="tile sq sq--line" data-reveal>
+            <p class="tile__kicker">Data</p>
+            <h3 class="tile__title">Three regimes, hashed to the byte.</h3>
+            <p class="tile__text">Walmart M5 (30,490 series), Favorita grocery, and Chicago rail entries as a non‑retail control. Every panel is hashed into a registry so any result traces back to the exact data that made it.</p>
+          </div>
+          <div class="tile sq sq--line" data-reveal>
+            <p class="tile__kicker">Models</p>
+            <h3 class="tile__title">Classical vs boosted vs deep.</h3>
+            <p class="tile__text">ETS, auto‑ARIMA, Croston and TSB against LightGBM, N‑BEATS and the Temporal Fusion Transformer, all behind one interface so the comparison stays fair.</p>
+          </div>
+          <div class="tile sq sq--line" data-reveal>
+            <p class="tile__kicker">Rigor</p>
+            <h3 class="tile__title">Scarcity, simulated on purpose.</h3>
+            <p class="tile__text">History length, series count, injected missingness and intermittency are all dialled in with fixed seeds. Scored with MASE and RMSSE, rolling‑origin CV, bootstrap intervals and Diebold–Mariano tests.</p>
+          </div>
+        </div>
+        <p class="method__link" data-reveal><a class="link" href="https://github.com/aryanshirodkar15/scarce-forecasting">Follow the benchmark on GitHub <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <!-- ───────────── Work ───────────── -->
+    <section class="work section" id="work">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Selected work</p>
+          <h2 data-words>Things I’ve built, and why they’re built that way.</h2>
+        </header>
+
+        <div class="bento">
+          <!-- Watchtrack -->
+          <article class="card card--wide sq sq--line">
+            <div class="card__viz viz" aria-hidden="true">
+              <div class="wt sq">
+                <div class="wt__head">
+                  <span>Season 1</span>
+                  <span><b data-count="156" data-suffix=" min">156 min</b> watched</span>
+                </div>
+                <ul class="wt__eps">
+                  <li class="is-done" style="--i:0"><i></i><span>Episode 1</span><em>58 min</em></li>
+                  <li class="is-done" style="--i:1"><i></i><span>Episode 2</span><em>47 min</em></li>
+                  <li class="is-done" style="--i:2"><i></i><span>Episode 3</span><em>51 min</em></li>
+                  <li style="--i:3"><i></i><span>Episode 4</span><em>49 min</em></li>
+                </ul>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker"><span class="live"><span class="live__dot"></span>Live</span> Full‑stack · 2026</p>
+              <h3 class="card__title">Watchtrack</h3>
+              <p class="card__text">Track every film and series you finish. Hours come from the real runtime of each episode you tick off, not season averages, so a half‑watched show counts honestly. Streaming badges and recommendations included. About 30 people use it.</p>
+              <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Auth.js</li><li>SQLite</li><li>TMDB</li></ul>
+              <p class="card__links">
+                <a class="link" href="https://watchtrack-ebon.vercel.app">Open the app <span aria-hidden="true">↗</span></a>
+                <a class="link link--quiet" href="https://github.com/aryanshirodkar15/watchtrack">Code <span aria-hidden="true">↗</span></a>
+              </p>
+            </div>
+          </article>
+
+          <!-- Scene Text VQA -->
+          <article class="card sq sq--line">
+            <div class="card__viz viz" aria-hidden="true">
+              <div class="vqa">
+                <div class="vqa__sign sq">
+                  <span>CENTRAL STATION</span>
+                  <span><mark>PLATFORM 4 · AIRPORT LINE</mark></span>
+                  <span class="vqa__small">Next train 6 min</span>
+                </div>
+                <p class="bubble bubble--q">Which platform for the airport?</p>
+                <p class="bubble bubble--a">Platform 4<small>evidence: “PLATFORM 4 · AIRPORT LINE”</small></p>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Applied AI · 2026</p>
+              <h3 class="card__title">Scene Text VQA</h3>
+              <p class="card__text">Ask a question about the text in any photo. A grounded second pass returns the exact spans behind each answer, so you can check the model instead of trusting it.</p>
+              <ul class="chips"><li>React 19</li><li>Vite</li><li>Gemini API</li></ul>
+              <p class="card__links"><a class="link" href="https://github.com/aryanshirodkar15/scene-text-vqa">Code <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <!-- Rolltrack -->
+          <article class="card sq sq--line">
+            <div class="card__viz viz" aria-hidden="true">
+              <div class="rt">
+                <div class="rt__head"><span>Hours at the table</span><span>by month</span></div>
+                <div class="rt__bars">
+                  <span style="--h:.32;--i:0"></span><span style="--h:.48;--i:1"></span><span style="--h:.40;--i:2"></span><span style="--h:.62;--i:3"></span><span style="--h:.55;--i:4"></span><span style="--h:.78;--i:5"></span><span style="--h:.66;--i:6"></span><span class="is-top" style="--h:.94;--i:7"></span><span style="--h:.71;--i:8"></span><span style="--h:.58;--i:9"></span><span style="--h:.44;--i:10"></span><span style="--h:.60;--i:11"></span>
+                </div>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Full‑stack · 2026</p>
+              <h3 class="card__title">Rolltrack</h3>
+              <p class="card__text">Session analytics for tabletop campaigns. Each session’s length is stored once and every stat derives from it (hours by DM, by arc, by month), so nothing drifts out of sync.</p>
+              <ul class="chips"><li>Next.js</li><li>Drizzle</li><li>libSQL</li><li>OAuth</li></ul>
+              <p class="card__links"><a class="link" href="https://github.com/aryanshirodkar15/rolltrack">Code <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <!-- UCL prediction -->
+          <article class="card sq sq--line">
+            <div class="card__viz viz" aria-hidden="true">
+              <div class="ucl">
+                <div class="ucl__match"><span>Home</span><span class="ucl__vs">vs</span><span>Away</span></div>
+                <div class="ucl__bar">
+                  <span class="ucl__h" style="--w:46%">46%</span><span class="ucl__d" style="--w:27%">27%</span><span class="ucl__a" style="--w:27%">27%</span>
+                </div>
+                <div class="ucl__legend"><span>Home win</span><span>Draw</span><span>Away win</span></div>
+                <ul class="ucl__feat"><li>Elo rating</li><li>Form · last 5</li><li>Head‑to‑head</li></ul>
+              </div>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Machine learning · 2025</p>
+              <h3 class="card__title">Champions League predictor</h3>
+              <p class="card__text">Elo ratings, rolling five‑match form and head‑to‑head features. Split chronologically so the model never sees the future, then checked with SHAP to see what it actually relies on.</p>
+              <ul class="chips"><li>scikit‑learn</li><li>XGBoost</li><li>SHAP</li></ul>
+              <p class="card__links"><a class="link" href="https://github.com/aryanshirodkar15/football-outcome-prediction">Code <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <!-- Earlier -->
+          <article class="card card--list sq sq--line">
+            <div class="card__body">
+              <p class="card__kicker">Earlier</p>
+              <h3 class="card__title">Where the habits formed.</h3>
+              <ul class="earlier">
+                <li><span class="earlier__y">2024</span><span><b>Healthcare prediction.</b> Four classifiers compared on symptom data; 96% test accuracy.</span></li>
+                <li><span class="earlier__y">ASU</span><span><b>Honeywell Hackathon.</b> Flagging out‑of‑range aircraft engine temperatures with time‑series classification.</span></li>
+                <li><span class="earlier__y">2022</span><span><b>TheTalk.</b> Real‑time news aggregation with a unified search pipeline.</span></li>
+                <li><span class="earlier__y">VIT</span><span><b>Seat booking system.</b> Built for the college auditorium as CSI WebMaster.</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Research ───────────── -->
+    <section class="research section" id="research">
+      <div class="wrap">
+        <div class="research__panel sq sq--line" data-reveal>
+          <div class="research__copy">
+            <p class="eyebrow">Research · Active Perception Group, ASU · 2026</p>
+            <h2 class="research__title">When an image model writes a sign, is the text right?</h2>
+            <p class="research__text">As a volunteer research contributor with Prof. Yezhou Yang’s lab, I worked on benchmark and evaluation methodology for text rendered by generative vision models. It’s Scene Text VQA in reverse: instead of reading text in a picture, judging whether a model wrote it correctly.</p>
+          </div>
+          <div class="glyphs viz" aria-hidden="true">
+            <p class="glyphs__label">Asked for</p>
+            <div class="glyphs__row">
+              <span>O</span><span>P</span><span>E</span><span>N</span><span class="gap"></span><span>L</span><span>A</span><span>T</span><span>E</span>
+            </div>
+            <p class="glyphs__label">Model drew</p>
+            <div class="glyphs__row glyphs__row--gen">
+              <span style="--i:0">O</span><span style="--i:1">P</span><span style="--i:2">E</span><span style="--i:3">N</span><span class="gap"></span><span style="--i:4">L</span><span style="--i:5">A</span><span style="--i:6">T</span><span class="is-wrong" style="--i:7">F</span>
+            </div>
+            <p class="glyphs__score"><b>7 / 8</b> letters rendered correctly</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Now ───────────── -->
+    <section class="now section section--tight" aria-labelledby="now-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">On the bench</p>
+          <h2 id="now-title" data-words>What I’m building right now.</h2>
+        </header>
+        <div class="now__grid">
+          <article class="tile sq sq--line" data-reveal>
+            <p class="tile__kicker"><span class="status"><span class="status__dot"></span>In progress</span></p>
+            <h3 class="tile__title">Sanvaad</h3>
+            <p class="tile__text">Video calls with live Marathi ↔ English subtitles. Each speaker is transcribed and translated as they talk, so two people without a shared language can just have the conversation.</p>
+            <ul class="chips"><li>WebRTC</li><li>Node</li><li>Speech‑to‑text</li></ul>
+          </article>
+          <article class="tile sq sq--line" data-reveal>
+            <p class="tile__kicker"><span class="status"><span class="status__dot"></span>In progress</span></p>
+            <h3 class="tile__title">A fully local assistant</h3>
+            <p class="tile__text">A personal assistant that runs entirely on my own GPU, with no cloud APIs. Tool calling with confirmations, persistent memory, and voice on the roadmap.</p>
+            <ul class="chips"><li>Ollama</li><li>Python</li><li>Open weights</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Toolkit ───────────── -->
+    <section class="toolkit section section--tight" aria-labelledby="toolkit-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">Toolkit</p>
+          <h2 id="toolkit-title" data-words>What I reach for.</h2>
+        </header>
+        <div class="toolkit__grid">
+          <div class="tool" data-reveal><h3>Languages</h3><p>Python, SQL, TypeScript, JavaScript, Java, C, C++</p></div>
+          <div class="tool" data-reveal><h3>ML &amp; data</h3><p>scikit‑learn, XGBoost, LightGBM, pandas, NumPy, SHAP, statsmodels</p></div>
+          <div class="tool" data-reveal><h3>Web</h3><p>React, Next.js, Node, Express, Tailwind, PostgreSQL, SQLite, Drizzle</p></div>
+          <div class="tool" data-reveal><h3>Always learning</h3><p>Mathematics for ML (Imperial College London), Calculus through Data &amp; Modeling (Johns Hopkins)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Contact ───────────── -->
+    <section class="contact section" id="contact">
+      <div class="contact__glow" aria-hidden="true"></div>
+      <div class="wrap contact__inner">
+        <p class="eyebrow">Contact</p>
+        <h2 class="contact__title" data-words>Let’s build something <span class="grad">honest.</span></h2>
+        <p class="contact__text">Open to internships, research and collaborations. Email is the fastest way to reach me.</p>
+        <div class="contact__cta">
+          <a class="btn btn--primary" href="mailto:ashirod3@asu.edu">ashirod3@asu.edu</a>
+          <a class="btn btn--ghost" href="https://github.com/aryanshirodkar15">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/aryan-shirodkar-0b8940196">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© 2026 Aryan Shirodkar</span>
+      <span>Mumbai → Tempe</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+  <script src="assets/squircle.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
