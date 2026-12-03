@@ -36,6 +36,7 @@
   reveals();
   counters();
   timeline();
+  flight();
   question();
   vizzes();
   nav();
@@ -231,6 +232,49 @@
     gsap.fromTo('.timeline__fill', { scaleX: 0 }, {
       scaleX: 1, ease: 'none',
       scrollTrigger: { trigger: '.timeline__list', start: 'top 60%', end: 'bottom 60%', scrub: 0.4 }
+    });
+  }
+
+  // The Mumbai to Phoenix flight. The plane rolls, climbs, cruises and lands
+  // as you scroll; it is parked at BOM before the 2025 chapter and at PHX
+  // once the Arizona chapter takes over.
+  function flight() {
+    var from = document.querySelector('.chapter[data-year="2025"]');
+    var to = document.querySelector('.chapter[data-year="2026"]');
+    document.querySelectorAll('[data-flight]').forEach(function (el) {
+      var trail = el.querySelector('[data-flight-trail]');
+      var plane = el.querySelector('[data-flight-plane]');
+      if (!trail || !plane || !trail.getTotalLength) return;
+      var len = trail.getTotalLength();
+      trail.style.strokeDasharray = len + ' ' + len;
+
+      function draw(p) {
+        // Slow on the runway, quick at altitude, slow again on landing.
+        var e = 0.5 - Math.cos(Math.PI * p) / 2;
+        var at = len * e;
+        var a = trail.getPointAtLength(Math.max(0, at - 0.6));
+        var b = trail.getPointAtLength(Math.min(len, at + 0.6));
+        var pt = trail.getPointAtLength(at);
+        var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        // The plane sits a little above the line so its wheels touch it.
+        var nx = Math.sin(ang * Math.PI / 180) * 4;
+        var ny = -Math.cos(ang * Math.PI / 180) * 4;
+        plane.setAttribute('transform',
+          'translate(' + (pt.x + nx).toFixed(2) + ' ' + (pt.y + ny).toFixed(2) + ') rotate(' + ang.toFixed(2) + ')');
+        trail.style.strokeDashoffset = (len - at).toFixed(2);
+      }
+      draw(0);
+
+      var rail = el.getAttribute('data-flight') === 'rail';
+      var st = rail && from && to
+        ? { trigger: from, start: 'center 70%', endTrigger: to, end: 'top 60%' }
+        : { trigger: el, start: 'top 85%', end: 'top 30%' };
+      st.scrub = 0.8;
+      var state = { p: 0 };
+      gsap.to(state, {
+        p: 1, ease: 'none', scrollTrigger: st,
+        onUpdate: function () { draw(state.p); }
+      });
     });
   }
 
