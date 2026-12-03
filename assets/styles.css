@@ -572,44 +572,269 @@ h2 {
   transform-origin: 0 50%;
 }
 
-/* ---------- Flight: Mumbai to Phoenix, flown by scroll ---------- */
+/* ---------- Journey: the Mumbai to Phoenix flight (journey.js) ---------- */
 
-.flight { display: none; }
-.js .flight { display: block; }
-.js .flight--rail { display: none; }
-.flight {
-  width: min(100%, 300px);
-  margin-top: 36px;
-}
-.flight--inline { margin-top: 40px; }
-.flight__svg { display: block; width: 100%; height: auto; overflow: visible; }
-.flight__ground { stroke: var(--line); stroke-width: 1; }
-.flight__route {
-  fill: none;
-  stroke: var(--line-strong);
-  stroke-width: 1.25;
-  stroke-dasharray: 1.5 5;
-  stroke-linecap: round;
-}
-.flight__trail {
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-.flight__port { fill: var(--surface-2); stroke: var(--text-3); stroke-width: 1.25; }
-.flight__code {
-  fill: var(--text-3);
-  font-family: var(--font);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-.flight__plane { fill: var(--text); }
-.flight__plane .flight__window { fill: var(--bg); }
+.scene-spacer { display: none; }
+.js .scene-spacer { display: block; pointer-events: none; }
+.js .scene-spacer--takeoff { height: 240vh; height: 240svh; }
+.js .scene-spacer--landing { height: 360vh; height: 360svh; }
+.no-journey .scene-spacer { display: none; }
 
-@media (min-width: 900px) {
-  .js .flight--rail { display: block; }
-  .js .flight--inline { display: none; }
+.scene {
+  --pw: min(76vw, 440px, 52vh);
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: #060912;
+  contain: strict;
+}
+
+.sc-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 18% 0%, rgba(150, 172, 220, 0.2), rgba(150, 172, 220, 0) 70%),
+    linear-gradient(180deg, #060912 0%, #0b1426 55%, #0f1b33 100%);
+}
+.sc-sky--land {
+  background:
+    radial-gradient(60% 45% at 18% 0%, rgba(150, 172, 220, 0.16), rgba(150, 172, 220, 0) 70%),
+    linear-gradient(180deg, #060912 0%, #0a0f1c 50%, #07080c 100%);
+}
+
+.sc-clouds {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  top: -300%;
+  height: 400%;
+  will-change: transform, opacity;
+}
+.sc-clouds--flat { top: 0; height: 100%; }
+.sc-cloud { position: absolute; display: block; }
+
+.sc-wind {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -300%;
+  height: 400%;
+  will-change: transform, opacity;
+}
+.sc-wind span {
+  position: absolute;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(235, 242, 255, 0.75), rgba(255, 255, 255, 0));
+}
+
+.sc-craft {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--pw);
+  height: var(--pw);
+  margin: calc(var(--pw) / -2) 0 0 calc(var(--pw) / -2);
+  will-change: transform;
+}
+.sc-craft--shadow {
+  left: calc(50% + 6vw);
+  top: calc(50% + 11vh);
+  opacity: 0.35;
+  filter: blur(8px);
+}
+.sc-craft--shadow .pl { transform: scale(0.85); }
+
+.pl { display: block; width: 100%; height: 100%; overflow: visible; }
+.pl-glow { opacity: 0.2; }
+.pl-nav { animation: pl-nav 2.4s ease-in-out infinite; }
+.pl-strobe { animation: pl-strobe 1.3s steps(1) infinite; }
+@keyframes pl-nav { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.5; } }
+@keyframes pl-strobe { 0% { opacity: 0.9; } 8%, 100% { opacity: 0; } }
+
+.sc-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.sc-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(9vh, 56px);
+  padding: 0 var(--gutter);
+  text-align: center;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+.scene--landing .sc-caption { top: max(14vh, 96px); bottom: auto; }
+.sc-title {
+  margin-top: 8px;
+  font-size: clamp(36px, 6vw, 76px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.sc-sub {
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: clamp(17px, 1.6vw, 21px);
+}
+
+/* Landing: a small 3D world, drawn at a reference size and scaled to fit. */
+.ld-cam {
+  position: absolute;
+  inset: 0;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+  transform-origin: 50% 50%;
+}
+.ld-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ld-ground {
+  position: absolute;
+  left: -1800px;
+  top: -4200px;
+  width: 3600px;
+  height: 5200px;
+  opacity: 0;
+  background:
+    radial-gradient(circle, rgba(255, 196, 120, 0.55) 0 1.2px, rgba(255, 196, 120, 0) 2px) 0 0 / 22px 22px,
+    radial-gradient(circle, rgba(255, 240, 210, 0.38) 0 1px, rgba(255, 240, 210, 0) 1.8px) 11px 7px / 37px 29px,
+    repeating-linear-gradient(0deg, rgba(255, 170, 90, 0.08) 0 2px, rgba(255, 170, 90, 0) 2px 180px),
+    repeating-linear-gradient(90deg, rgba(255, 170, 90, 0.08) 0 2px, rgba(255, 170, 90, 0) 2px 180px),
+    #07080c;
+}
+.ld-field {
+  position: absolute;
+  left: 1250px;
+  width: 1100px;
+  top: 0;
+  bottom: 0;
+  background: #0a0b0f;
+  box-shadow: 0 0 140px 90px #0a0b0f;
+}
+.ld-runway {
+  position: absolute;
+  left: 1610px;
+  width: 380px;
+  top: 100px;
+  height: 3600px;
+  background: linear-gradient(90deg, #17181c, #1e1f24 50%, #17181c);
+}
+.ld-runway::before,
+.ld-runway::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.ld-runway::before { left: 14px; }
+.ld-runway::after { right: 14px; }
+.ld-lights {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: radial-gradient(circle, #fff3d6 0 2.5px, rgba(255, 214, 150, 0.45) 3.5px, rgba(255, 214, 150, 0) 7px) 50% 0 / 14px 120px repeat-y;
+}
+.ld-lights--l { left: -7px; }
+.ld-lights--r { right: -7px; }
+.ld-center {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 300px;
+  width: 6px;
+  margin-left: -3px;
+  background: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.85) 0 80px, rgba(255, 255, 255, 0) 80px 170px);
+}
+.ld-keys {
+  position: absolute;
+  bottom: 24px;
+  width: 140px;
+  height: 130px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 14px, rgba(255, 255, 255, 0) 14px 30px);
+}
+.ld-keys--l { left: 30px; }
+.ld-keys--r { right: 30px; }
+.ld-num {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 175px;
+  color: rgba(255, 255, 255, 0.82);
+  font: 700 92px/1 var(--font);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.ld-approach {
+  position: absolute;
+  left: 1690px;
+  width: 220px;
+  top: 3700px;
+  height: 440px;
+  background:
+    radial-gradient(circle, #fff6e0 0 3px, rgba(255, 220, 160, 0.5) 4px, rgba(255, 220, 160, 0) 10px) 50% 20px / 24px 56px repeat-y,
+    radial-gradient(circle, #fff6e0 0 2.5px, rgba(255, 220, 160, 0.4) 3.5px, rgba(255, 220, 160, 0) 8px) 0 140px / 22px 22px repeat-x,
+    radial-gradient(circle, #fff6e0 0 2.5px, rgba(255, 220, 160, 0.4) 3.5px, rgba(255, 220, 160, 0) 8px) 0 300px / 22px 22px repeat-x;
+}
+.ld-beam {
+  position: absolute;
+  left: -140px;
+  top: -600px;
+  width: 280px;
+  height: 520px;
+  opacity: 0;
+  background: radial-gradient(50% 60% at 50% 100%, rgba(255, 240, 215, 0.28), rgba(255, 240, 215, 0));
+}
+.ld-shadow,
+.ld-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 300px;
+}
+.ld-shadow { opacity: 0; filter: blur(6px); }
+.ld-puff {
+  position: absolute;
+  top: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(235, 235, 240, 0.9), rgba(235, 235, 240, 0));
+}
+.ld-puff--l { left: -48px; }
+.ld-puff--r { left: 4px; }
+.ld-fog {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+  opacity: 0;
+  background: linear-gradient(180deg, #07080c 0%, #07080c 40%, rgba(7, 8, 12, 0) 100%);
+}
+.ld-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8%;
+  height: 40%;
+  opacity: 0;
+  background: radial-gradient(60% 45% at 50% 75%, rgba(255, 140, 61, 0.16), rgba(255, 140, 61, 0));
 }
 
 /* ---------- Pattern / stats ---------- */

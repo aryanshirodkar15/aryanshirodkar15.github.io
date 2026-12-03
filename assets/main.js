@@ -36,7 +36,6 @@
   reveals();
   counters();
   timeline();
-  flight();
   question();
   vizzes();
   nav();
@@ -233,106 +232,6 @@
       scaleX: 1, ease: 'none',
       scrollTrigger: { trigger: '.timeline__list', start: 'top 60%', end: 'bottom 60%', scrub: 0.4 }
     });
-  }
-
-  // The Mumbai to Phoenix flight. The plane rolls, climbs, cruises and lands
-  // as you scroll; it is parked at BOM before the 2025 chapter and at PHX
-  // once the Arizona chapter takes over.
-  //
-  // The route is sampled with plain maths (it mirrors the path's "d" in the
-  // HTML) rather than SVG measuring APIs, which some browsers refuse on
-  // hidden elements. Any failure here is contained so it can never stop the
-  // rest of the page's motion.
-  function flight() {
-    try {
-      var route = buildRoute([
-        [[16, 96], [44, 96]],
-        [[44, 96], [84, 96], [92, 24], [140, 24]],
-        [[140, 24], [188, 24], [196, 96], [236, 96]],
-        [[236, 96], [264, 96]]
-      ]);
-      var from = document.querySelector('.chapter[data-year="2025"]');
-      var to = document.querySelector('.chapter[data-year="2026"]');
-      var mm = gsap.matchMedia();
-
-      mm.add('(min-width: 900px)', function () {
-        var el = document.querySelector('[data-flight="rail"]');
-        if (!el || !from || !to) return;
-        fly(el, { trigger: from, start: 'top 45%', endTrigger: to, end: 'top 60%' });
-      });
-      mm.add('(max-width: 899.98px)', function () {
-        var el = document.querySelector('[data-flight="inline"]');
-        if (!el) return;
-        fly(el, { trigger: el, start: 'top 85%', end: 'top 30%' });
-      });
-
-      function fly(el, st) {
-        var trail = el.querySelector('[data-flight-trail]');
-        var plane = el.querySelector('[data-flight-plane]');
-        if (!trail || !plane) return;
-        trail.style.strokeDasharray = route.len + ' ' + route.len;
-
-        function draw(p) {
-          // Slow on the runway, quick at altitude, slow again on landing.
-          var e = 0.5 - Math.cos(Math.PI * p) / 2;
-          var pt = route.at(e);
-          // Lift the plane off the line along its normal so the wheels touch it.
-          var nx = Math.sin(pt.a) * 4, ny = -Math.cos(pt.a) * 4;
-          plane.setAttribute('transform', 'translate(' + (pt.x + nx).toFixed(2) + ' ' +
-            (pt.y + ny).toFixed(2) + ') rotate(' + (pt.a * 180 / Math.PI).toFixed(2) + ')');
-          trail.style.strokeDashoffset = (route.len * (1 - e)).toFixed(2);
-        }
-
-        var state = { p: 0 };
-        draw(0);
-        st.scrub = 0.8;
-        st.invalidateOnRefresh = true;
-        gsap.to(state, {
-          p: 1, ease: 'none', scrollTrigger: st,
-          onUpdate: function () { draw(state.p); }
-        });
-      }
-    } catch (err) {
-      if (window.console) console.warn('flight animation skipped:', err);
-    }
-  }
-
-  // Sample straight lines and cubic Béziers into an arc-length lookup table.
-  function buildRoute(segs) {
-    var pts = [];
-    segs.forEach(function (s, i) {
-      var n = s.length === 2 ? 8 : 80;
-      for (var k = i === 0 ? 0 : 1; k <= n; k++) {
-        var t = k / n, u = 1 - t, x, y;
-        if (s.length === 2) {
-          x = s[0][0] + (s[1][0] - s[0][0]) * t;
-          y = s[0][1] + (s[1][1] - s[0][1]) * t;
-        } else {
-          x = u * u * u * s[0][0] + 3 * u * u * t * s[1][0] + 3 * u * t * t * s[2][0] + t * t * t * s[3][0];
-          y = u * u * u * s[0][1] + 3 * u * u * t * s[1][1] + 3 * u * t * t * s[2][1] + t * t * t * s[3][1];
-        }
-        pts.push({ x: x, y: y });
-      }
-    });
-    var cum = [0];
-    for (var i = 1; i < pts.length; i++) {
-      cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-    }
-    var len = cum[cum.length - 1];
-    return {
-      len: len,
-      at: function (f) {
-        var d = Math.max(0, Math.min(1, f)) * len;
-        var lo = 0, hi = cum.length - 1;
-        while (hi - lo > 1) {
-          var mid = (lo + hi) >> 1;
-          if (cum[mid] < d) lo = mid; else hi = mid;
-        }
-        var a = pts[lo], b = pts[hi];
-        var t = (d - cum[lo]) / ((cum[hi] - cum[lo]) || 1);
-        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, a: Math.atan2(b.y - a.y, b.x - a.x) };
-      }
-    };
   }
 
   function question() {
