@@ -136,11 +136,10 @@
     if (!p) return;
     var words = split(p, 'light');
     gsap.set(words, { opacity: 0.16 });
+    // Plays on its own once the paragraph is in view; no scroll scrubbing.
     gsap.to(words, {
-      opacity: 1, ease: 'none', duration: 0.6, stagger: 0.1,
-      // Words finish filling a full screen before the section scrolls on,
-      // so the finished paragraph holds still long enough to read.
-      scrollTrigger: { trigger: '.statement', start: 'top 35%', end: 'bottom 200%', scrub: 0.5 }
+      opacity: 1, ease: 'power1.out', duration: 0.5, stagger: 0.045,
+      scrollTrigger: { trigger: p, start: 'top 75%', once: true }
     });
   }
 

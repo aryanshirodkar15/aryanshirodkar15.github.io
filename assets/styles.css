@@ -453,17 +453,6 @@ h2 {
 }
 .lw { transition: none; }
 
-.js .statement { height: 330vh; padding: 0; }
-.js .statement__stage {
-  position: sticky;
-  top: 0;
-  display: grid;
-  align-items: center;
-  height: 100vh;
-  height: 100svh;
-  padding-top: 40px;
-}
-
 /* ---------- Timeline ---------- */
 
 .timeline__rail { display: none; }
