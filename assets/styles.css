@@ -903,21 +903,7 @@ h2 {
   letter-spacing: -0.035em;
 }
 
-.js .question { height: 250vh; padding: 0; }
-.js .question__stage {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-block: calc(var(--nav-h) + 16px) 24px;
-}
-
-/* Short phones: keep the whole sticky stage on one screen. */
-@media (max-width: 899px) and (max-height: 760px) {
-  .js .question__stage { padding-block: calc(var(--nav-h) + 4px) 12px; gap: 20px; }
-  .question__title { font-size: 28px; }
-  .chart-panel figcaption { margin-top: 10px; font-size: 13px; }
-}
+.question { padding-bottom: clamp(40px, 8vw, 96px); }
 
 .chart-panel {
   --r: 32px;

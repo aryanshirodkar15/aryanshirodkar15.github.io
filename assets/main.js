@@ -252,16 +252,17 @@
     gsap.set(words, { opacity: 0.16 });
     gsap.set([dot, label], { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' });
 
+    // Plays on its own once the section is in view; no pinning or scrubbing.
+    gsap.set('.chart-panel', { opacity: 0, y: 40 });
     gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.question', start: 'top 55%', end: 'bottom bottom', scrub: 0.6 }
+      defaults: { ease: 'power1.inOut' },
+      scrollTrigger: { trigger: '.question', start: 'top 70%', once: true }
     })
-      .to(words, { opacity: 1, duration: 0.3, stagger: 0.05 }, 0)
-      .fromTo('.chart-panel', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 0.2)
-      .to(classical, { strokeDashoffset: 0, duration: 1.1 }, 0.7)
-      .to(deep, { strokeDashoffset: 0, duration: 1.3 }, 1.0)
-      .to([dot, label], { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2.2)' }, 2.3)
-      .to({}, { duration: 0.5 }); // a moment to sit with it before the page moves on
+      .to(words, { opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power1.out' }, 0)
+      .to('.chart-panel', { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 0.3)
+      .to(classical, { strokeDashoffset: 0, duration: 1.4 }, 0.9)
+      .to(deep, { strokeDashoffset: 0, duration: 1.6 }, 1.2)
+      .to([dot, label], { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.2)' }, 2.7);
   }
 
   function vizzes() {
