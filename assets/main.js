@@ -138,7 +138,9 @@
     gsap.set(words, { opacity: 0.16 });
     gsap.to(words, {
       opacity: 1, ease: 'none', duration: 0.6, stagger: 0.1,
-      scrollTrigger: { trigger: '.statement', start: 'top 35%', end: 'bottom 115%', scrub: 0.5 }
+      // Words finish filling a full screen before the section scrolls on,
+      // so the finished paragraph holds still long enough to read.
+      scrollTrigger: { trigger: '.statement', start: 'top 35%', end: 'bottom 200%', scrub: 0.5 }
     });
   }
 

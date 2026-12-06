@@ -453,7 +453,7 @@ h2 {
 }
 .lw { transition: none; }
 
-.js .statement { height: 230vh; padding: 0; }
+.js .statement { height: 330vh; padding: 0; }
 .js .statement__stage {
   position: sticky;
   top: 0;
@@ -575,21 +575,25 @@ h2 {
 /* ---------- Journey: the Mumbai to Phoenix flight (journey.js) ---------- */
 
 .scene-spacer { display: none; }
-.js .scene-spacer { display: block; pointer-events: none; }
-.js .scene-spacer--takeoff { height: 240vh; height: 240svh; }
-.js .scene-spacer--landing { height: 360vh; height: 360svh; }
+.js .scene-spacer {
+  --r: 28px;
+  position: relative;
+  display: block;
+  height: clamp(240px, 48vh, 480px);
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #060912;
+  pointer-events: none;
+}
+.js .scene-spacer--takeoff { margin-bottom: clamp(48px, 9vh, 112px); }
+.js .scene-spacer--landing { margin-block: clamp(16px, 4vh, 48px); }
 .no-journey .scene-spacer { display: none; }
 
 .scene {
-  --pw: min(76vw, 440px, 52vh);
-  position: fixed;
+  --pw: 200px;
+  position: absolute;
   inset: 0;
-  z-index: 40;
   overflow: hidden;
-  pointer-events: none;
-  visibility: hidden;
-  opacity: 0;
-  background: #060912;
   contain: strict;
 }
 
@@ -641,10 +645,10 @@ h2 {
   will-change: transform;
 }
 .sc-craft--shadow {
-  left: calc(50% + 6vw);
-  top: calc(50% + 11vh);
+  left: calc(50% + 5%);
+  top: calc(50% + 9%);
   opacity: 0.35;
-  filter: blur(8px);
+  filter: blur(6px);
 }
 .sc-craft--shadow .pl { transform: scale(0.85); }
 
@@ -658,30 +662,29 @@ h2 {
 .sc-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.55) 100%);
+  background: radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5) 100%);
 }
 
 .sc-caption {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: max(9vh, 56px);
-  padding: 0 var(--gutter);
-  text-align: center;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+  bottom: clamp(18px, 3.5vw, 32px);
+  padding: 0 clamp(20px, 3.5vw, 36px);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
 }
-.scene--landing .sc-caption { top: max(14vh, 96px); bottom: auto; }
+.scene--landing .sc-caption { top: clamp(18px, 3.5vw, 32px); bottom: auto; }
 .sc-title {
-  margin-top: 8px;
-  font-size: clamp(36px, 6vw, 76px);
+  margin-top: 6px;
+  font-size: clamp(22px, 2.6vw, 32px);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 .sc-sub {
-  margin-top: 12px;
+  margin-top: 4px;
   color: var(--text-2);
-  font-size: clamp(17px, 1.6vw, 21px);
+  font-size: clamp(14px, 1.2vw, 16px);
 }
 
 /* Landing: a small 3D world, drawn at a reference size and scaled to fit. */

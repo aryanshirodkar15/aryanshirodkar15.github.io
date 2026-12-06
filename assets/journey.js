@@ -1,15 +1,16 @@
 /*
- * The journey: a Mumbai to Phoenix flight told by scroll.
+ * The journey: a Mumbai to Phoenix flight, in two small autoplaying scenes.
  *
- *  - Takeoff: as the years begin, a top-down airliner flies in over moonlit
- *    clouds with contrails and wind streaks, then climbs away into the cloud.
- *  - Landing: after the 2025 chapter it descends through the clouds, Phoenix's
- *    lights and the runway appear, the camera swings from overhead to behind
- *    the plane, and it touches down.
+ *  - Takeoff (before the years): a top-down airliner glides in over moonlit
+ *    clouds, then climbs away.
+ *  - Landing (after the 2025 chapter): it descends through the clouds, the
+ *    runway comes up, the camera swings behind the plane and it touches down.
  *
- * Both scenes are fixed, full-screen stages driven by tall spacer elements in
- * the page, so scrolling stays native. Only transform and opacity animate.
- * Any failure here hides the scenes and leaves the rest of the page alone.
+ * Each scene lives in its own panel and plays on its own when the panel
+ * scrolls into view (it does not follow the scroll), then rests on its last
+ * frame. Only transform and opacity animate, and ambient drift pauses when a
+ * panel is off screen. Any failure hides the panels and leaves the rest of
+ * the page alone.
  */
 (function () {
   'use strict';
@@ -23,11 +24,10 @@
   var uid = 0;
 
   try {
-    var takeoffSpacer = document.querySelector('[data-scene="takeoff"]');
-    var landingSpacer = document.querySelector('[data-scene="landing"]');
-    if (takeoffSpacer) takeoff(takeoffSpacer);
-    if (landingSpacer) landing(landingSpacer);
-    ST.refresh();
+    var takeoffPanel = document.querySelector('[data-scene="takeoff"]');
+    var landingPanel = document.querySelector('[data-scene="landing"]');
+    if (takeoffPanel) takeoff(takeoffPanel);
+    if (landingPanel) landing(landingPanel);
   } catch (err) {
     root.classList.add('no-journey');
     document.querySelectorAll('.scene').forEach(function (s) { s.remove(); });
@@ -37,15 +37,40 @@
 
   /* ------------------------------------------------------------------ */
 
-  function takeoff(spacer) {
-    var scene = stage('scene--takeoff',
+  // Plays `tl` when the panel comes into view (again after it has left),
+  // and runs `ambient` only while the panel is on screen.
+  function autoplay(panel, tl, ambient) {
+    ST.create({
+      trigger: panel,
+      start: 'top 75%',
+      end: 'bottom 25%',
+      onEnter: function () { if (!tl.isActive()) tl.restart(); },
+      onEnterBack: function () { if (!tl.isActive()) tl.restart(); }
+    });
+    if (ambient) {
+      ambient.pause();
+      ST.create({
+        trigger: panel,
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: function (self) { if (self.isActive) ambient.play(); else ambient.pause(); }
+      });
+    }
+  }
+
+  function planeSize(panel) {
+    return Math.min(panel.clientWidth * 0.34, panel.clientHeight * 0.58);
+  }
+
+  function takeoff(panel) {
+    var scene = stage(panel, 'scene--takeoff',
       '<div class="sc-sky"></div>' +
-      clouds('sc-clouds sc-clouds--far', 16, 11, 0.28, true) +
+      clouds('sc-clouds sc-clouds--far', 16, 11, 0.2, true) +
       '<div class="sc-craft sc-craft--shadow">' + plane(true) + '</div>' +
-      clouds('sc-clouds sc-clouds--mid', 12, 23, 0.36, true) +
+      clouds('sc-clouds sc-clouds--mid', 12, 23, 0.26, true) +
       '<div class="sc-craft">' + plane(false) + '</div>' +
-      wind(22, 5) +
-      clouds('sc-clouds sc-clouds--near', 8, 37, 0.3, true) +
+      wind(12, 5) +
+      clouds('sc-clouds sc-clouds--near', 8, 37, 0.2, true) +
       '<div class="sc-vignette"></div>' +
       caption('BOM → PHX', 'Seven years, one long flight.', 'It starts in Mumbai.')
     );
@@ -53,41 +78,42 @@
     var q = scene.querySelector.bind(scene);
     var craft = q('.sc-craft:not(.sc-craft--shadow)');
     var shadow = q('.sc-craft--shadow');
+    var both = [craft, shadow];
     var cap = scene.querySelectorAll('.sc-caption > *');
-    var H = function () { return window.innerHeight; };
-    gsap.set(cap, { autoAlpha: 0, y: 24 });
+    var H = function () { return panel.clientHeight; };
 
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: spacer, start: 'top 85%', end: 'bottom 60%',
-        scrub: 1, invalidateOnRefresh: true
-      }
-    })
-      .fromTo(scene, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.1 }, 0)
-      .fromTo(q('.sc-clouds--far'), { yPercent: 0 }, { yPercent: 20, duration: 1 }, 0)
-      .fromTo(q('.sc-clouds--mid'), { yPercent: 0 }, { yPercent: 38, duration: 1 }, 0)
-      .fromTo(q('.sc-clouds--near'), { yPercent: 0, opacity: 0.5 }, { yPercent: 60, duration: 1 }, 0)
-      .fromTo(q('.sc-wind'), { yPercent: 0 }, { yPercent: 70, duration: 1 }, 0)
-      // The plane flies in from below and settles at the centre.
-      .fromTo([craft, shadow],
-        { y: function () { return H() * 0.8; }, rotation: -7, scale: 0.92 },
-        { y: 0, rotation: 0, scale: 1, duration: 0.3, ease: 'power2.out' }, 0.05)
-      .to([craft, shadow], { y: function () { return -H() * 0.03; }, rotation: 2, duration: 0.25, ease: 'sine.inOut' }, 0.35)
-      .to(cap, { autoAlpha: 1, y: 0, duration: 0.1, stagger: 0.03, ease: 'power2.out' }, 0.28)
-      .to(cap, { autoAlpha: 0, y: -16, duration: 0.08, ease: 'power1.in' }, 0.6)
-      // Then it climbs away into the cloud.
-      .to([craft, shadow], { y: function () { return -H() * 0.22; }, scale: 0.55, rotation: 0, duration: 0.28, ease: 'power1.in' }, 0.6)
-      .to(q('.sc-clouds--near'), { opacity: 1, duration: 0.25 }, 0.6)
-      .to(shadow, { autoAlpha: 0, duration: 0.1 }, 0.7)
-      .to(craft, { autoAlpha: 0, duration: 0.08 }, 0.8)
-      .to(scene, { autoAlpha: 0, duration: 0.1 }, 0.9);
+    function fit() { scene.style.setProperty('--pw', planeSize(panel).toFixed(1) + 'px'); }
+    fit();
+    ST.addEventListener('refreshInit', fit);
+
+    var ambient = gsap.timeline({ defaults: { ease: 'none', duration: 120 } })
+      .to(q('.sc-clouds--far'), { yPercent: 20 }, 0)
+      .to(q('.sc-clouds--mid'), { yPercent: 38 }, 0)
+      .to(q('.sc-clouds--near'), { yPercent: 60 }, 0)
+      .to(q('.sc-wind'), { yPercent: 70 }, 0);
+
+    gsap.set(both, { y: function () { return H() * 0.9; }, rotation: -6, scale: 0.9 });
+    gsap.set(cap, { autoAlpha: 0, y: 14 });
+
+    var tl = gsap.timeline({ paused: true })
+      .set(craft, { autoAlpha: 1 }, 0)
+      .set(shadow, { autoAlpha: 0.35 }, 0)
+      .set(cap, { autoAlpha: 0, y: 14 }, 0)
+      .fromTo(both, { y: function () { return H() * 0.9; }, rotation: -6, scale: 0.9 },
+        { y: 0, rotation: 0, scale: 1, duration: 2.4, ease: 'power3.out' }, 0)
+      .fromTo(cap, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power2.out' }, 1.1)
+      .to(both, { y: function () { return -H() * 0.03; }, rotation: 1.5, duration: 1.6, ease: 'sine.inOut' }, 2.4)
+      .to(both, { y: function () { return -H() * 0.75; }, scale: 0.6, rotation: 0, duration: 2.2, ease: 'power2.in' }, 4.0)
+      .to(shadow, { autoAlpha: 0, duration: 0.8 }, 4.2)
+      .to(craft, { autoAlpha: 0, duration: 0.6 }, 5.5);
+
+    autoplay(panel, tl, ambient);
   }
 
   /* ------------------------------------------------------------------ */
 
-  function landing(spacer) {
-    var scene = stage('scene--landing',
+  function landing(panel) {
+    var scene = stage(panel, 'scene--landing',
       '<div class="sc-sky sc-sky--land"></div>' +
       '<div class="ld-cam"><div class="ld-world">' +
         '<div class="ld-ground">' +
@@ -107,10 +133,10 @@
       '</div></div>' +
       '<div class="ld-fog"></div>' +
       '<div class="ld-glow"></div>' +
-      clouds('sc-clouds sc-clouds--far', 16, 51, 0.3, true) +
-      clouds('sc-clouds sc-clouds--mid', 12, 67, 0.4, true) +
-      wind(22, 71) +
-      clouds('sc-clouds sc-clouds--punch', 7, 89, 0.85, false) +
+      clouds('sc-clouds sc-clouds--far', 16, 51, 0.22, true) +
+      clouds('sc-clouds sc-clouds--mid', 12, 67, 0.3, true) +
+      wind(12, 71) +
+      clouds('sc-clouds sc-clouds--punch', 7, 89, 0.7, false) +
       '<div class="sc-vignette"></div>' +
       caption('PHX · Phoenix, Arizona', 'Landed.', 'Fall 2025. Next stop: Arizona State.')
     );
@@ -125,78 +151,73 @@
     var puffs = scene.querySelectorAll('.ld-puff');
     var cap = scene.querySelectorAll('.sc-caption > *');
 
-    // The 3D world is drawn at a fixed reference size; scale it so the plane
-    // starts the same size as in the takeoff scene on any screen.
+    // The 3D world is drawn at a fixed reference size; scale it to the panel.
     var s = 1;
     function fit() {
-      var pw = Math.min(window.innerWidth * 0.76, 440, window.innerHeight * 0.52);
-      s = pw / 517; // 300px plane seen from 420px up through a 1000px lens
+      s = planeSize(panel) / 517; // 300px plane seen from 420px up through a 1000px lens
       cam.style.transform = 'scale(' + s.toFixed(4) + ')';
     }
     fit();
     ST.addEventListener('refreshInit', fit);
 
     gsap.set([craft, shadow], { xPercent: -50, yPercent: -50 });
-    gsap.set(cap, { autoAlpha: 0, y: 24 });
     // Keep things off the ground plane so nothing z-fights with it.
     gsap.set([shadow, q('.ld-beam')], { z: 1 });
     gsap.set(puffs, { z: 2 });
+    gsap.set(craft, { z: 420 });
+    gsap.set(cap, { autoAlpha: 0, y: 14 });
 
-    gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: spacer, start: 'top 85%', end: 'bottom 60%',
-        scrub: 1, invalidateOnRefresh: true
-      }
-    })
-      .fromTo(scene, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.08 }, 0)
+    // Gentle cruise while waiting to land.
+    var ambient = gsap.timeline({ defaults: { ease: 'none', duration: 120 } })
+      .to(q('.sc-clouds--far'), { yPercent: 20 }, 0)
+      .to(q('.sc-clouds--mid'), { yPercent: 38 }, 0)
+      .to(q('.sc-wind'), { yPercent: 70 }, 0);
 
-      // Cruising, then down through the cloud deck.
-      .fromTo(q('.sc-clouds--far'), { yPercent: 0 }, { yPercent: 10, duration: 0.4 }, 0)
-      .fromTo(q('.sc-clouds--mid'), { yPercent: 0 }, { yPercent: 18, duration: 0.4 }, 0)
-      .fromTo(q('.sc-wind'), { yPercent: 0 }, { yPercent: 40, duration: 0.45 }, 0)
-      .to([q('.sc-clouds--far'), q('.sc-clouds--mid')], { opacity: 0, scale: 1.5, duration: 0.24, ease: 'power1.in' }, 0.1)
-      .to(q('.sc-wind'), { opacity: 0, duration: 0.15 }, 0.25)
-      .fromTo(q('.sc-clouds--punch'), { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1.6, duration: 0.1, ease: 'power1.in' }, 0.12)
-      .to(q('.sc-clouds--punch'), { opacity: 0, scale: 2.8, duration: 0.12, ease: 'power1.out' }, 0.22)
-      .to(trails, { opacity: 0, duration: 0.2 }, 0.06)
+    var T = 8; // seconds for the whole landing
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
+      .set(cap, { autoAlpha: 0, y: 14 }, 0)
+      // Down through the cloud deck.
+      .fromTo([q('.sc-clouds--far'), q('.sc-clouds--mid')], { opacity: 1, scale: 1 }, { opacity: 0, scale: 1.5, duration: 0.24 * T, ease: 'power1.in' }, 0.1 * T)
+      .fromTo(q('.sc-wind'), { opacity: 1 }, { opacity: 0, duration: 0.15 * T }, 0.25 * T)
+      .fromTo(q('.sc-clouds--punch'), { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1.6, duration: 0.1 * T, ease: 'power1.in' }, 0.12 * T)
+      .to(q('.sc-clouds--punch'), { opacity: 0, scale: 2.8, duration: 0.12 * T, ease: 'power1.out' }, 0.22 * T)
+      .fromTo(trails, { opacity: 1 }, { opacity: 0, duration: 0.2 * T }, 0.06 * T)
 
       // The city and the runway come up; the ground slides beneath the plane.
-      .fromTo(ground, { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0.17)
-      .fromTo(ground, { y: 0 }, { y: 1150, duration: 0.64 }, 0.08)
-      .to(ground, { y: 1450, duration: 0.18, ease: 'power2.out' }, 0.72)
+      .fromTo(ground, { opacity: 0 }, { opacity: 1, duration: 0.18 * T }, 0.17 * T)
+      .fromTo(ground, { y: 0 }, { y: 1150, duration: 0.64 * T }, 0.08 * T)
+      .to(ground, { y: 1450, duration: 0.18 * T, ease: 'power2.out' }, 0.72 * T)
 
-      // Descent: altitude falls to zero as the shadow slides in to meet the plane.
-      .fromTo(craft, { z: 420 }, { z: 4, duration: 0.62, ease: 'sine.out' }, 0.1)
-      .fromTo(shadow, { x: 126, y: 189, opacity: 0 }, { x: 0, y: 0, opacity: 0.6, duration: 0.62, ease: 'sine.out' }, 0.1)
-      .fromTo(q('.ld-beam'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.45)
-      .to(q('.ld-beam'), { opacity: 0.35, duration: 0.1 }, 0.8)
+      // Descent: altitude falls as the shadow slides in to meet the plane.
+      .fromTo(craft, { z: 420 }, { z: 4, duration: 0.62 * T, ease: 'sine.out' }, 0.1 * T)
+      .fromTo(shadow, { x: 126, y: 189, opacity: 0 }, { x: 0, y: 0, opacity: 0.6, duration: 0.62 * T, ease: 'sine.out' }, 0.1 * T)
+      .fromTo(q('.ld-beam'), { opacity: 0 }, { opacity: 1, duration: 0.2 * T }, 0.45 * T)
+      .to(q('.ld-beam'), { opacity: 0.35, duration: 0.1 * T }, 0.8 * T)
 
-      // The camera swings from overhead to behind the plane: the runway
-      // narrows toward the horizon.
+      // The camera swings from overhead to behind the plane.
       .fromTo(world, { rotationX: 0, y: 0 }, {
         rotationX: 62,
-        y: function () { return (window.innerHeight * 0.2) / s; },
-        duration: 0.38, ease: 'power2.inOut'
-      }, 0.3)
-      .fromTo([q('.ld-fog'), q('.ld-glow')], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.36)
+        y: function () { return (panel.clientHeight * 0.2) / s; },
+        duration: 0.38 * T, ease: 'power2.inOut'
+      }, 0.3 * T)
+      .fromTo([q('.ld-fog'), q('.ld-glow')], { opacity: 0 }, { opacity: 1, duration: 0.3 * T }, 0.36 * T)
 
       // Touchdown.
-      .fromTo(puffs, { opacity: 0, scale: 0.3, y: 0 }, { opacity: 0.85, scale: 1.4, duration: 0.03, ease: 'power2.out' }, 0.715)
-      .to(puffs, { opacity: 0, scale: 2.6, y: 140, duration: 0.12, ease: 'power1.out' }, 0.745)
+      .fromTo(puffs, { opacity: 0, scale: 0.3, y: 0 }, { opacity: 0.85, scale: 1.4, duration: 0.03 * T, ease: 'power2.out' }, 0.715 * T)
+      .to(puffs, { opacity: 0, scale: 2.6, y: 140, duration: 0.12 * T, ease: 'power1.out' }, 0.745 * T)
 
-      .to(cap, { autoAlpha: 1, y: 0, duration: 0.08, stagger: 0.025, ease: 'power2.out' }, 0.78)
-      .to(scene, { autoAlpha: 0, duration: 0.08 }, 0.92);
+      .fromTo(cap, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power2.out' }, 0.8 * T);
+
+    autoplay(panel, tl, ambient);
   }
 
   /* ---------- Building blocks ---------- */
 
-  function stage(cls, html) {
+  function stage(panel, cls, html) {
     var el = document.createElement('div');
     el.className = 'scene ' + cls;
-    el.setAttribute('aria-hidden', 'true');
     el.innerHTML = html;
-    document.body.appendChild(el);
+    panel.appendChild(el);
     return el;
   }
 
